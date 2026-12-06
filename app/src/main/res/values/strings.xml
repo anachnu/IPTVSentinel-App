@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IPTVSentinel</string>
+    <string name="add_playlist">Add playlist</string>
+    <string name="name">Name</string>
+    <string name="url_port">URL + port</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="add">Add</string>
+    <string name="cancel">Cancel</string>
+    <string name="xtream_api">Xtream Codes API</string>
+    <string name="channels">Channels</string>
+    <string name="playing">Playing</string>
+    <style name="Theme.IPTVSentinel" parent="Theme.Material3.Dark">
+        <item name="colorPrimary">#9C5CFF</item>
+        <item name="colorPrimaryVariant">#6B34C4</item>
+        <item name="colorSecondary">#FF4FD8</item>
+        <item name="android:colorBackground">#16121F</item>
+        <item name="android:windowBackground">@null</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

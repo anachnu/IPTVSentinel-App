@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="24dp"
+    android:background="#16121F">
+
+    <!-- Playlist form -->
+    <LinearLayout android:id="@+id/form" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical"
+        android:visibility="gone">
+        <TextView android:text="@string/add_playlist" android:textColor="#9C5CFF"
+            android:textSize="28sp" android:textStyle="bold"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <EditText android:id="@+id/etName" android:hint="@string/name"
+                android:inputType="text" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:focusable="true" android:focusableInTouchMode="true">
+
+                <requestFocus/>
+            </EditText>
+            <EditText android:id="@+id/etUrl" android:hint="@string/url_port"
+                android:inputType="textUri" android:layout_width="0dp" android:layout_weight="2"
+                android:layout_height="wrap_content" android:layout_marginStart="12dp"
+                android:focusable="true" android:focusableInTouchMode="true"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <EditText android:id="@+id/etUser" android:hint="@string/username"
+                android:inputType="text" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:nextFocusDown="@+id/etPass"/>
+            <EditText android:id="@+id/etPass" android:hint="@string/password"
+                android:inputType="textPassword" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:layout_marginStart="12dp"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:imeOptions="actionDone"
+                android:nextFocusDown="@+id/btnAdd"/>
+        </LinearLayout>
+        <TextView android:text="@string/xtream_api" android:textColor="#77FFFFFF"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="20dp">
+            <Button android:id="@+id/btnAdd" android:text="@string/add"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:focusable="true"/>
+            <Button android:id="@+id/btnCancel" android:text="@string/cancel"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:focusable="true"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Channel list -->
+    <LinearLayout android:id="@+id/channelsPane" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:orientation="vertical"
+        android:visibility="gone">
+        <TextView android:id="@+id/menuHint"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#CCFF4FD8" android:textSize="16sp" android:paddingBottom="8dp"/>
+        <ProgressBar android:id="@+id/progress" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="center"
+            android:layout_marginVertical="24dp"/>
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:id="@+id/channelList"
+                android:orientation="vertical"
+                android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </ScrollView>
+    </LinearLayout>
+</LinearLayout>

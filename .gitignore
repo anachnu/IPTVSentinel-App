@@ -1,0 +1,17 @@
+# app data
+local.properties
+app/build/
+build/
+.gradle/
+captures/
+*.iml
+.idea/
+*.apk
+app/release/
+
+# user-specific playlist data (never publish panel credentials)
+playlist.xml
+*playlist*.xml
+playlist_txt
+streams_json
+app/src/main/assets/playlist*
