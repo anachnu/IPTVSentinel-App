@@ -17,7 +17,7 @@ import kotlinx.coroutines.withContext
  * Same activity used twice, so BACK walks movies -> categories -> menu.
  */
 class MoviesActivity : AppCompatActivity() {
-    private data class Row(val id: String, val label: String, val ext: String = "")
+    private data class Row(val id: String, val label: String, val ext: String = "", val logo: String? = null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,7 +39,7 @@ class MoviesActivity : AppCompatActivity() {
                             .filter { it.count > 0 }
                             .map { Row(it.id, "${it.name}   (${it.count})") }
                     } else {
-                        Xc.vodOf(json, cat).map { Row(it.id, it.title, it.ext) }
+                        Xc.vodOf(json, cat).take(400).map { Row(it.id, it.title, it.ext, it.logo) }
                     }
                 }
             }
@@ -59,8 +59,11 @@ class MoviesActivity : AppCompatActivity() {
 
             var firstRow: View? = null
             for (row in rows) {
-                val v = layoutInflater.inflate(R.layout.item_channel, list, false)
+                val v = layoutInflater.inflate(
+                    if (cat == null) R.layout.item_channel else R.layout.item_media, list, false
+                )
                 v.findViewById<TextView>(R.id.txtTitle).text = row.label
+                if (cat != null) Images.load(this@MoviesActivity, row.logo, v.findViewById(R.id.imgThumb))
                 v.setOnClickListener {
                     if (cat == null) {
                         startActivity(Intent(this@MoviesActivity, MoviesActivity::class.java)

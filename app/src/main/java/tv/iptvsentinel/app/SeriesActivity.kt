@@ -14,7 +14,7 @@ import kotlinx.coroutines.withContext
 
 /** Series: no "cat" -> categories, with "cat" -> shows of that category. */
 class SeriesActivity : AppCompatActivity() {
-    private data class Row(val id: String, val label: String)
+    private data class Row(val id: String, val label: String, val cover: String? = null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,7 +34,7 @@ class SeriesActivity : AppCompatActivity() {
                             .filter { it.count > 0 }
                             .map { Row(it.id, "${it.name}   (${it.count})") }
                     } else {
-                        Xc.seriesOf(json, cat).map { Row(it.id, it.name) }
+                        Xc.seriesOf(json, cat).take(400).map { Row(it.id, it.name, it.cover) }
                     }
                 }
             }
@@ -53,8 +53,11 @@ class SeriesActivity : AppCompatActivity() {
 
             var firstRow: View? = null
             for (row in rows) {
-                val v = layoutInflater.inflate(R.layout.item_channel, list, false)
+                val v = layoutInflater.inflate(
+                    if (cat == null) R.layout.item_channel else R.layout.item_media, list, false
+                )
                 v.findViewById<TextView>(R.id.txtTitle).text = row.label
+                if (cat != null) Images.load(this@SeriesActivity, row.cover, v.findViewById(R.id.imgThumb))
                 v.setOnClickListener {
                     if (cat == null) {
                         startActivity(Intent(this@SeriesActivity, SeriesActivity::class.java)

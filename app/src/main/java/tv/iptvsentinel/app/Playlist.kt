@@ -42,9 +42,9 @@ data class Playlist(val name: String, val url: String, val user: String, val pas
 data class Category(val id: String, val name: String, val count: Int)
 data class Channel(val title: String, val id: String, val logo: String?)
 /** VOD entry: needs container_extension for the /movie/ URL shape. */
-data class Vod(val title: String, val id: String, val ext: String)
+data class Vod(val title: String, val id: String, val ext: String, val logo: String?)
 /** Series + episode entries. */
-data class Series(val id: String, val name: String)
+data class Series(val id: String, val name: String, val cover: String?)
 data class Episode(val id: String, val title: String, val ext: String)
 
 object Xc {
@@ -184,7 +184,10 @@ object Xc {
             } ?: false
             if (!match) match = o.optString("category_id") == category
             if (match) out.add(
-                Vod(o.optString("name"), o.optString("stream_id"), o.optString("container_extension"))
+                Vod(
+                    o.optString("name"), o.optString("stream_id"),
+                    o.optString("container_extension"), o.optString("stream_icon")
+                )
             )
         }
         return out
@@ -243,7 +246,7 @@ object Xc {
         for (i in 0 until arr.length()) {
             val o = arr.getJSONObject(i)
             if (o.optString("category_id") != category) continue
-            out.add(Series(o.optString("series_id"), o.optString("name")))
+            out.add(Series(o.optString("series_id"), o.optString("name"), o.optString("cover")))
         }
         return out
     }

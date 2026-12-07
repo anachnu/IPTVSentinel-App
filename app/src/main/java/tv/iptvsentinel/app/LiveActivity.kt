@@ -14,7 +14,7 @@ import kotlinx.coroutines.withContext
 
 /** Live TV: no "cat" -> categories with counts, with "cat" -> that category's channels. */
 class LiveActivity : AppCompatActivity() {
-    private data class Row(val id: String, val label: String)
+    private data class Row(val id: String, val label: String, val logo: String? = null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,7 +35,8 @@ class LiveActivity : AppCompatActivity() {
                             .map { Row(it.id, "${it.name}   (${it.count})") }
                     } else {
                         Xc.channelsOf(json, cat)
-                            .map { Row(it.id, it.title) }
+                            .take(400)
+                            .map { Row(it.id, it.title, it.logo) }
                     }
                 }
             }
@@ -54,8 +55,11 @@ class LiveActivity : AppCompatActivity() {
 
             var firstRow: View? = null
             for (row in rows) {
-                val v = layoutInflater.inflate(R.layout.item_channel, list, false)
+                val v = layoutInflater.inflate(
+                    if (cat == null) R.layout.item_channel else R.layout.item_media, list, false
+                )
                 v.findViewById<TextView>(R.id.txtTitle).text = row.label
+                if (cat != null) Images.load(this@LiveActivity, row.logo, v.findViewById(R.id.imgThumb))
                 v.setOnClickListener {
                     if (cat == null) {
                         startActivity(Intent(this@LiveActivity, LiveActivity::class.java)
