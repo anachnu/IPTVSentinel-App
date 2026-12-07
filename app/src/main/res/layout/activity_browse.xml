@@ -35,15 +35,13 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="horizontal" android:gravity="center">
 
-            <TextView android:id="@+id/navReload" style="@style/RailIcon"
-                android:layout_width="0dp" android:layout_weight="1"
+            <ImageView android:id="@+id/navReload" style="@style/RailButtonSmall"
                 android:nextFocusUp="@+id/navOptions" android:nextFocusDown="@+id/navBack"
-                android:text="@string/icon_reload" android:contentDescription="@string/refresh_lists"/>
+                android:src="@drawable/btn_reload" android:contentDescription="@string/refresh_lists"/>
 
-            <TextView android:id="@+id/navBack" style="@style/RailIcon"
-                android:layout_width="0dp" android:layout_weight="1"
+            <ImageView android:id="@+id/navBack" style="@style/RailButtonSmall"
                 android:nextFocusUp="@+id/navReload"
-                android:text="@string/icon_back" android:contentDescription="@string/back"/>
+                android:src="@drawable/btn_back" android:contentDescription="@string/back"/>
         </LinearLayout>
     </LinearLayout>
 
