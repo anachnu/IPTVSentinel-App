@@ -28,12 +28,12 @@ class PlayerActivity : AppCompatActivity() {
         val httpFactory = DefaultHttpDataSource.Factory()
             .setAllowCrossProtocolRedirects(true)
             .setConnectTimeoutMs(15000)
-            .setReadTimeoutMs(30000)
+            .setReadTimeoutMs(120000)
             .setUserAgent("IPTVSentinel/1.0 (Linux;Android)")
         val dataSource: DefaultDataSource.Factory = DefaultDataSource.Factory(this, httpFactory)
 
-        val url = playlist.streamUrl(id)
-        val item = MediaItem.fromUri(url)
+        val rawUrl = playlist.streamUrl(id)
+        val item = MediaItem.fromUri(rawUrl)
         player = ExoPlayer.Builder(this)
             .setMediaSourceFactory(
                 DefaultMediaSourceFactory(dataSource)
@@ -44,16 +44,37 @@ class PlayerActivity : AppCompatActivity() {
             .build()
         findViewById<PlayerView>(R.id.playerView).player = player
 
-        val mediaSource = DefaultMediaSourceFactory(dataSource).createMediaSource(item)
-        player?.setMediaSource(mediaSource)
+        var retried = false
         player?.addListener(object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) {
+                // one retry on the panel URL, then surface the error
+                if (!retried) {
+                    retried = true
+                    player?.setMediaSource(
+                        DefaultMediaSourceFactory(dataSource)
+                            .createMediaSource(MediaItem.fromUri(rawUrl))
+                    )
+                    player?.prepare()
+                    player?.playWhenReady = true
+                    return
+                }
                 androidx.appcompat.app.AlertDialog.Builder(this@PlayerActivity)
                     .setTitle(R.string.playing).setMessage(error.message).show()
             }
         })
-        player?.prepare()
-        player?.playWhenReady = true
+
+        // blocking HTTP: resolve the panel's 302 to the edge URL off the main thread
+        Thread {
+            val url = Xc.resolve(rawUrl)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                player?.setMediaSource(
+                    DefaultMediaSourceFactory(dataSource).createMediaSource(MediaItem.fromUri(url))
+                )
+                player?.prepare()
+                player?.playWhenReady = true
+            }
+        }.start()
     }
 
     override fun onStop() {

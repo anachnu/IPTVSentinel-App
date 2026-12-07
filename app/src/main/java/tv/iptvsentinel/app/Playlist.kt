@@ -37,6 +37,32 @@ object Xc {
     private const val CACHE = "streams_json"
     private const val TIMEOUT_CONN = 10000
     private const val TIMEOUT_READ = 60000
+    private const val UA = "IPTVSentinel/1.0 (Linux;Android)"
+
+    /**
+     * Panels answer the stream URL with a 302 to a tokenized edge host; ExoPlayer's
+     * own redirect handling gets a 407 on that hop. Resolve it first and hand the
+     * final URL to the player.
+     */
+    fun resolve(url: String): String = runCatching {
+        var u = url
+        repeat(4) {
+            val c = java.net.URL(u).openConnection() as java.net.HttpURLConnection
+            c.connectTimeout = TIMEOUT_CONN
+            c.readTimeout = TIMEOUT_CONN
+            c.setRequestProperty("User-Agent", UA)
+            c.instanceFollowRedirects = false
+            val code = c.responseCode
+            val loc = c.getHeaderField("Location")
+            android.util.Log.i("IPTVSentinel", "resolve $code -> ${loc ?: "-"}")
+            c.disconnect()
+            if (code !in 300..399 || loc.isNullOrBlank()) return u
+            u = java.net.URI(u).resolve(loc).toString()
+        }
+        u
+    }.onFailure {
+        android.util.Log.w("IPTVSentinel", "resolve failed: ${it::class.java.simpleName}: ${it.message}")
+    }.getOrDefault(url)
 
     fun get(url: String): String {
         val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
