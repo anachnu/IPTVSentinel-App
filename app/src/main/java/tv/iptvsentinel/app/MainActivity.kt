@@ -128,14 +128,26 @@ class MainActivity : AppCompatActivity() {
             var firstRow: View? = null
             list.removeAllViews()
 
+            // section -> browse screen ("section" extra), or its own activity
             val sections = listOf(
-                "📺 " + getString(R.string.live_tv) to LiveActivity::class.java,
-                "🎬 " + getString(R.string.series) to SeriesActivity::class.java,
-                "🎞 " + getString(R.string.movies) to MoviesActivity::class.java,
-                "🔍 " + getString(R.string.search) to SearchActivity::class.java,
-                "⚙ " + getString(R.string.settings) to SettingsActivity::class.java
+                "📺 " + getString(R.string.live_tv) to "live",
+                "🎬 " + getString(R.string.series) to "series",
+                "🎞 " + getString(R.string.movies) to "movies"
             )
             for ((label, target) in sections) {
+                val v = layoutInflater.inflate(R.layout.item_channel, list, false)
+                v.findViewById<TextView>(R.id.txtTitle).text = label
+                v.setOnClickListener {
+                    startActivity(Intent(this@MainActivity, BrowseActivity::class.java)
+                        .putExtra("section", target))
+                }
+                list.addView(v)
+                if (firstRow == null) firstRow = v
+            }
+            for ((label, target) in listOf(
+                "🔍 " + getString(R.string.search) to SearchActivity::class.java,
+                "⚙ " + getString(R.string.settings) to SettingsActivity::class.java
+            )) {
                 val v = layoutInflater.inflate(R.layout.item_channel, list, false)
                 v.findViewById<TextView>(R.id.txtTitle).text = label
                 v.setOnClickListener { startActivity(Intent(this@MainActivity, target)) }

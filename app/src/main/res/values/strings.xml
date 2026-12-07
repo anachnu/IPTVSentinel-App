@@ -30,6 +30,11 @@
     <string name="rail_movies">🎞  Movies</string>
     <string name="rail_search">🔍  Search</string>
     <string name="rail_settings">⚙  Settings</string>
+    <string name="rail_reload">🔄  Reload</string>
+    <string name="rail_options">⚙  Options</string>
+    <string name="rail_back">←  Back</string>
+    <string name="preview_play">Press OK to play</string>
+    <string name="preview_series">Press OK for episodes</string>
     <string name="refreshing">Refreshing…</string>
     <string name="no_results">Nothing found</string>
     <string name="archive_empty">This panel advertises an archive but serves no recording for that slot (empty response).</string>

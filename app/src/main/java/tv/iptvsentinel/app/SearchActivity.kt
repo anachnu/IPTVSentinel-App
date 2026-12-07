@@ -21,7 +21,7 @@ class SearchActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_channels)
-        wireRail(R.id.railSearch)
+
         val playlist = Playlist.load(this) ?: return
         supportActionBar?.title = getString(R.string.search)
 

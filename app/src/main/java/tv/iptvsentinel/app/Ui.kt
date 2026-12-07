@@ -19,32 +19,6 @@ fun AppCompatActivity.onUp(): Boolean {
     return true
 }
 
-/** Left rail: jumps between sections in place of a menu screen. */
-fun AppCompatActivity.wireRail(current: Int) {
-    val targets = mapOf(
-        R.id.railLive to LiveActivity::class.java,
-        R.id.railSeries to SeriesActivity::class.java,
-        R.id.railMovies to MoviesActivity::class.java,
-        R.id.railSearch to SearchActivity::class.java,
-        R.id.railSettings to SettingsActivity::class.java
-    )
-    for ((id, target) in targets) {
-        val v = findViewById<android.view.View>(id) ?: continue
-        if (id == current) {
-            v.alpha = 1f
-            v.setBackgroundColor(0xFF3A2B52.toInt())
-        } else {
-            v.alpha = 0.6f
-        }
-        v.setOnClickListener {
-            if (id != current) startActivity(
-                android.content.Intent(this, target)
-                    .addFlags(android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            )
-        }
-    }
-}
-
 /** LEFT on any list row goes back — on a TV remote this is faster than scrolling to the row. */
 fun leftIsBack(v: android.view.View, onBack: () -> Unit) {
     v.setOnKeyListener { _, keyCode, event ->
