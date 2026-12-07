@@ -122,35 +122,22 @@ class MainActivity : AppCompatActivity() {
 
             findViewById<TextView>(R.id.menuHint).text =
                 error?.let { "Fetch failed: $it  (retry at next app start)" }
-                    ?: "Live TV · ${menu.size} categories"
+                    ?: "Live TV · Series · Movies"
 
             val list = findViewById<LinearLayout>(R.id.channelList)
             var firstRow: View? = null
             list.removeAllViews()
 
-            // section entries above the live categories
+            // three sections only: Live TV, Series, Movies
             val sections = listOf(
-                "🎬 " + getString(R.string.movies) to MoviesActivity::class.java,
-                "📺 " + getString(R.string.series) to SeriesActivity::class.java,
-                "⏪ " + getString(R.string.catchup) to CatchUpActivity::class.java,
-                "🔍 " + getString(R.string.search) to SearchActivity::class.java,
-                "⚙ " + getString(R.string.settings) to SettingsActivity::class.java
+                "📺 " + getString(R.string.live_tv) to LiveActivity::class.java,
+                "🎬 " + getString(R.string.series) to SeriesActivity::class.java,
+                "🎞 " + getString(R.string.movies) to MoviesActivity::class.java
             )
             for ((label, target) in sections) {
                 val v = layoutInflater.inflate(R.layout.item_channel, list, false)
                 v.findViewById<TextView>(R.id.txtTitle).text = label
                 v.setOnClickListener { startActivity(Intent(this@MainActivity, target)) }
-                list.addView(v)
-                if (firstRow == null) firstRow = v
-            }
-
-            for (cat in menu) {
-                val v = layoutInflater.inflate(R.layout.item_channel, list, false)
-                v.findViewById<TextView>(R.id.txtTitle).text = "${cat.name}   (${cat.count})"
-                v.setOnClickListener {
-                    startActivity(Intent(this@MainActivity, ChannelsActivity::class.java)
-                        .putExtra("cat", cat.id).putExtra("cname", cat.name))
-                }
                 list.addView(v)
                 if (firstRow == null) firstRow = v
             }

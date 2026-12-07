@@ -14,6 +14,7 @@
     <string name="channel_unavailable">This channel is not available on your subscription (panel code 407).</string>
     <string name="movies">Movies</string>
     <string name="movies_failed">Movies fetch failed: %1$s</string>
+    <string name="live_tv">Live TV</string>
     <string name="series">Series</string>
     <string name="catchup">Catch up</string>
     <string name="search">Search</string>
