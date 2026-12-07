@@ -31,6 +31,10 @@ class BrowseActivity : AppCompatActivity() {
     private var catalog: String? = null
     private var firstCategoryRow: View? = null
     private var firstItemRow: View? = null
+    private var previewPlayer: androidx.media3.exoplayer.ExoPlayer? = null
+    private var previewToken = 0
+    private val previewDelay = android.os.Handler(android.os.Looper.getMainLooper())
+    private var pendingPreview: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -77,6 +81,7 @@ class BrowseActivity : AppCompatActivity() {
     private fun go(target: String, tab: Int) {
         if (target == section) return
         highlight(tab)
+        releasePreview()
         section = target
         catalog = null
         findViewById<LinearLayout>(R.id.listItems).removeAllViews()
@@ -236,6 +241,59 @@ class BrowseActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.txtPreviewHint).text =
             if (item.isSeries) getString(R.string.preview_series) else getString(R.string.preview_play)
         Images.load(this, item.art, findViewById(R.id.imgPreview))
+        scheduleLivePreview(item)
+    }
+
+    /** Start a muted live preview ~0.6 s after the focus settles (avoids churn while scrolling). */
+    private fun scheduleLivePreview(item: Item) {
+        pendingPreview?.let { previewDelay.removeCallbacks(it) }
+        if (item.isSeries) { stopPreview(); return }
+        val r = Runnable { startLivePreview(item) }
+        pendingPreview = r
+        previewDelay.postDelayed(r, 600)
+    }
+
+    private fun startLivePreview(item: Item) {
+        val playlist = Playlist.load(this) ?: return
+        val url = if (section == "movies") playlist.vodUrl(item.id, item.ext)
+        else playlist.streamUrl(item.id)
+        val token = ++previewToken
+        Thread {
+            val resolved = Xc.resolve(url)
+            if (token != previewToken) return@Thread
+            runOnUiThread {
+                if (token != previewToken || isFinishing) return@runOnUiThread
+                val p = previewPlayer ?: androidx.media3.exoplayer.ExoPlayer.Builder(this).build().also {
+                    previewPlayer = it
+                    it.volume = 0f
+                    findViewById<androidx.media3.ui.PlayerView>(R.id.previewPlayer).player = it
+                }
+                runCatching {
+                    p.setMediaItem(androidx.media3.common.MediaItem.fromUri(resolved))
+                    p.prepare()
+                    p.playWhenReady = true
+                }
+            }
+        }.start()
+    }
+
+    private fun stopPreview() {
+        previewToken++
+        previewPlayer?.stop()
+    }
+
+    /** Frees the panel connection before full-screen playback (panels allow one). */
+    private fun releasePreview() {
+        previewToken++
+        pendingPreview?.let { previewDelay.removeCallbacks(it) }
+        previewPlayer?.release()
+        previewPlayer = null
+        findViewById<androidx.media3.ui.PlayerView>(R.id.previewPlayer).player = null
+    }
+
+    override fun onStop() {
+        super.onStop()
+        releasePreview()
     }
 
     /** Hold OK on an item: favourite it, or download a movie to the device. */
@@ -292,6 +350,7 @@ class BrowseActivity : AppCompatActivity() {
     }
 
     private fun open(item: Item) {
+        releasePreview()
         val i = Intent(this, PlayerActivity::class.java)
             .putExtra("id", item.id)
             .putExtra("title", item.title)

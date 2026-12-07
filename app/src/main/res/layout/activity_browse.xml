@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="horizontal" android:background="#120F19">
 
@@ -98,10 +99,20 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="horizontal" android:paddingBottom="8dp">
 
-            <ImageView android:id="@+id/imgPreview"
+            <FrameLayout
                 android:layout_width="220dp" android:layout_height="126dp"
-                android:background="#000000" android:scaleType="fitCenter"
-                android:contentDescription="@string/app_name"/>
+                android:background="#000000">
+
+                <ImageView android:id="@+id/imgPreview"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/app_name"/>
+
+                <androidx.media3.ui.PlayerView android:id="@+id/previewPlayer"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    app:use_controller="false" app:resize_mode="fit"
+                    android:focusable="false"/>
+            </FrameLayout>
 
             <LinearLayout android:layout_width="0dp" android:layout_weight="1"
                 android:layout_height="wrap_content" android:orientation="vertical"
