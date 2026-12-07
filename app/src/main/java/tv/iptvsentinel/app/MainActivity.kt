@@ -32,7 +32,20 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
-        findViewById<TextView>(R.id.txtVersion).text = "v" + BuildConfig.VERSION_NAME
+        val name = getString(R.string.app_name)
+        val version = "v" + BuildConfig.VERSION_NAME
+        findViewById<TextView>(R.id.txtSplash).text =
+            android.text.SpannableString("$name\n$version").apply {
+                // version line: half size, accent colour (same TextView, so it always lays out)
+                setSpan(
+                    android.text.style.RelativeSizeSpan(0.45f),
+                    name.length, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                setSpan(
+                    android.text.style.ForegroundColorSpan(0xFFCCFF4FD8.toInt()),
+                    name.length, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
         findViewById<ImageView>(R.id.imgSplash).setImageResource(splashFrames[0])
         val handler = Handler(Looper.getMainLooper())
         var i = 1
@@ -115,15 +128,20 @@ class MainActivity : AppCompatActivity() {
             var firstRow: View? = null
             list.removeAllViews()
 
-            // Movies / VOD entry above the live categories
-            run {
+            // section entries above the live categories
+            val sections = listOf(
+                "🎬 " + getString(R.string.movies) to MoviesActivity::class.java,
+                "📺 " + getString(R.string.series) to SeriesActivity::class.java,
+                "⏪ " + getString(R.string.catchup) to CatchUpActivity::class.java,
+                "🔍 " + getString(R.string.search) to SearchActivity::class.java,
+                "⚙ " + getString(R.string.settings) to SettingsActivity::class.java
+            )
+            for ((label, target) in sections) {
                 val v = layoutInflater.inflate(R.layout.item_channel, list, false)
-                v.findViewById<TextView>(R.id.txtTitle).text = "🎬 " + getString(R.string.movies)
-                v.setOnClickListener {
-                    startActivity(Intent(this@MainActivity, MoviesActivity::class.java))
-                }
+                v.findViewById<TextView>(R.id.txtTitle).text = label
+                v.setOnClickListener { startActivity(Intent(this@MainActivity, target)) }
                 list.addView(v)
-                firstRow = v
+                if (firstRow == null) firstRow = v
             }
 
             for (cat in menu) {

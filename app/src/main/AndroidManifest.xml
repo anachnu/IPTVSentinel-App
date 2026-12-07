@@ -23,10 +23,6 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".SplashActivity"
-            android:exported="false"
-            android:screenOrientation="landscape"/>
-        <activity
             android:name=".ChannelsActivity"
             android:exported="false"
             android:screenOrientation="landscape"/>
@@ -36,6 +32,26 @@
             android:screenOrientation="landscape"/>
         <activity
             android:name=".MoviesActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:name=".SeriesActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:name=".SeriesDetailActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:name=".CatchUpActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:name=".SearchActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:name=".SettingsActivity"
             android:exported="false"
             android:screenOrientation="landscape"/>
     </application>

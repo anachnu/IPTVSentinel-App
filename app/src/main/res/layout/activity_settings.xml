@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="24dp"
+    android:background="#16121F">
+
+    <TextView android:id="@+id/txtPlaylist" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="18sp"
+        android:paddingBottom="8dp"/>
+    <TextView android:id="@+id/txtAccount" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:textColor="#CCFF4FD8" android:textSize="16sp"
+        android:paddingBottom="8dp"/>
+    <TextView android:id="@+id/txtVersion2" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:textColor="#8A7FA8" android:textSize="16sp"
+        android:paddingBottom="20dp"/>
+
+    <Button android:id="@+id/btnCheck" android:text="@string/check_panel"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:focusable="true"/>
+    <Button android:id="@+id/btnClear" android:text="@string/clear_cache"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:focusable="true"/>
+    <Button android:id="@+id/btnReload" android:text="@string/reload_menu"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:focusable="true"/>
+    <Button android:id="@+id/btnChange" android:text="@string/change_playlist"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:focusable="true"/>
+</LinearLayout>

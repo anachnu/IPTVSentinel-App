@@ -34,9 +34,16 @@ class PlayerActivity : AppCompatActivity() {
             .setUserAgent("IPTVSentinel/1.0 (Linux;Android)")
         val dataSource: DefaultDataSource.Factory = DefaultDataSource.Factory(this, httpFactory)
 
-        val rawUrl = if (intent.getStringExtra("kind") == "movie")
-            playlist.vodUrl(id, intent.getStringExtra("ext") ?: "")
-        else playlist.streamUrl(id)
+        val rawUrl = when (intent.getStringExtra("kind")) {
+            "movie" -> playlist.vodUrl(id, intent.getStringExtra("ext") ?: "")
+            "series" -> playlist.seriesUrl(id, intent.getStringExtra("ext") ?: "")
+            "catchup" -> playlist.catchUpUrl(
+                id,
+                intent.getIntExtra("minutes", 60),
+                intent.getStringExtra("start") ?: ""
+            )
+            else -> playlist.streamUrl(id)
+        }
         val item = MediaItem.fromUri(rawUrl)
         player = ExoPlayer.Builder(this)
             .setMediaSourceFactory(
@@ -62,14 +69,20 @@ class PlayerActivity : AppCompatActivity() {
                     player?.playWhenReady = true
                     return
                 }
+                val detail = chain(error).mapNotNull { it.message }.lastOrNull() ?: error.message
+                val msg = when {
+                    // 407 is this panel's "channel not in your subscription" code
+                    chain(error).any { it.message?.contains("407") == true } ->
+                        getString(R.string.channel_unavailable)
+                    // empty/HTML body: panels advertise tv_archive but serve no recording
+                    detail?.contains("UnrecognizedInputFormat") == true ->
+                        getString(R.string.archive_empty)
+                    else -> detail
+                }
                 androidx.appcompat.app.AlertDialog.Builder(this@PlayerActivity)
                     .setTitle(title ?: getString(R.string.playing))
-                    .setMessage(
-                        // 407 is this panel's "channel not in your subscription" code
-                        if (chain(error).any { it.message?.contains("407") == true })
-                            getString(R.string.channel_unavailable)
-                        else chain(error).mapNotNull { it.message }.lastOrNull() ?: error.message
-                    ).show()
+                    .setMessage(msg)
+                    .show()
             }
         })
 

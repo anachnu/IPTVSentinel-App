@@ -2,25 +2,23 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/splashRoot"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:gravity="center"
+    android:orientation="vertical" android:gravity="center_horizontal|center_vertical"
+    android:padding="24dp"
     android:background="#16121F">
 
     <ImageView
         android:id="@+id/imgSplash"
-        android:layout_width="280dp" android:layout_height="280dp"
+        android:layout_width="180dp" android:layout_height="180dp"
         android:contentDescription="@string/app_name"
         android:scaleType="fitCenter"
         android:src="@drawable/frame_00"/>
 
+    <!-- name + version in ONE TextView: a second TextView below the animation never laid out -->
     <TextView
+        android:id="@+id/txtSplash"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
         android:text="@string/app_name"
-        android:textColor="#FFFFFF" android:textSize="34sp" android:textStyle="bold"
-        android:layout_marginTop="12dp"/>
-
-    <TextView
-        android:id="@+id/txtVersion"
-        android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:textColor="#8A7FA8" android:textSize="16sp"
-        android:layout_marginTop="6dp"/>
+        android:textColor="#FFFFFF" android:textSize="32sp" android:textStyle="bold"/>
 </LinearLayout>

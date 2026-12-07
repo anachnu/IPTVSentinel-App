@@ -16,6 +16,14 @@ data class Playlist(val name: String, val url: String, val user: String, val pas
     fun vodUrl(id: String, ext: String): String =
         "$base/movie/$user/$pass/$id.${ext.ifBlank { "mp4" }}"
 
+    /** Episode URL: /series/ path, same extension rule as VOD. */
+    fun seriesUrl(id: String, ext: String): String =
+        "$base/series/$user/$pass/$id.${ext.ifBlank { "mp4" }}"
+
+    /** Catch-up (timeshift) URL: duration in minutes, start as yyyy-MM-dd:HH-mm. */
+    fun catchUpUrl(id: String, minutes: Int, start: String): String =
+        "$base/timeshift/$user/$pass/$minutes/$start/$id.ts"
+
     companion object {
         private const val PREFS = "playlist"
         fun save(c: Context, p: Playlist) {
@@ -38,6 +46,11 @@ data class Category(val id: String, val name: String, val count: Int)
 data class Channel(val title: String, val id: String, val logo: String?)
 /** VOD entry: needs container_extension for the /movie/ URL shape. */
 data class Vod(val title: String, val id: String, val ext: String)
+/** Series + episode entries. */
+data class Series(val id: String, val name: String)
+data class Episode(val id: String, val title: String, val ext: String)
+/** Live channel with archive, for the catch-up screen. */
+data class ArchiveChannel(val id: String, val name: String, val days: Int)
 
 object Xc {
     private const val CACHE = "streams_json"
@@ -122,8 +135,10 @@ object Xc {
             } ?: false
             if (!match) match = o.optString("category_id") == category
             if (match) {
+                val name = o.optString("name")
+                if (isSeparator(name)) continue
                 val id = o.optString("stream_id")
-                out.add(Channel(o.optString("name"), id, o.optString("stream_icon")))
+                out.add(Channel(name, id, o.optString("stream_icon")))
             }
         }
         return out
@@ -176,6 +191,99 @@ object Xc {
             if (match) out.add(
                 Vod(o.optString("name"), o.optString("stream_id"), o.optString("container_extension"))
             )
+        }
+        return out
+    }
+
+    // ---- shared helpers ----
+    /** Panels inject rows like "##### ESP GENERAL #####" — they are not playable. */
+    fun isSeparator(name: String): Boolean {
+        val t = name.trim()
+        return t.startsWith("#") || Regex("^[#\\s*_=-]+$").matches(t)
+    }
+
+    /** Live catalog -> channels matching a query (name contains, case-insensitive). */
+    fun search(json: String, q: String): List<Channel> {
+        val needle = q.trim().lowercase()
+        if (needle.isEmpty()) return emptyList()
+        val arr = org.json.JSONArray(json)
+        val out = ArrayList<Channel>()
+        for (i in 0 until arr.length()) {
+            val o = arr.getJSONObject(i)
+            val name = o.optString("name")
+            if (isSeparator(name)) continue
+            if (name.lowercase().contains(needle)) {
+                out.add(Channel(name, o.optString("stream_id"), o.optString("stream_icon")))
+                if (out.size >= 300) break
+            }
+        }
+        return out
+    }
+
+    /** Live catalog -> channels that carry a TV archive (catch-up). */
+    fun archiveChannels(json: String): List<ArchiveChannel> {
+        val arr = org.json.JSONArray(json)
+        val out = ArrayList<ArchiveChannel>()
+        for (i in 0 until arr.length()) {
+            val o = arr.getJSONObject(i)
+            if (o.optString("tv_archive") != "1") continue
+            val name = o.optString("name")
+            if (isSeparator(name)) continue
+            out.add(ArchiveChannel(o.optString("stream_id"), name, o.optInt("tv_archive_duration", 1)))
+        }
+        return out
+    }
+
+    // ---- Series ----
+    private const val SERIES_CACHE = "series_json"
+
+    fun seriesCache(context: Context): String? =
+        if (context.fileList().contains(SERIES_CACHE)) context.openFileInput(SERIES_CACHE).bufferedReader().readText() else null
+
+    fun saveSeriesCache(context: Context, json: String) =
+        context.openFileOutput(SERIES_CACHE, Context.MODE_PRIVATE).use { it.write(json.toByteArray()) }
+
+    /** get_series JSON -> map category_id -> show count. */
+    fun seriesCounts(json: String): Map<String, Int> {
+        val arr = org.json.JSONArray(json)
+        val out = HashMap<String, Int>()
+        for (i in 0 until arr.length()) {
+            arr.getJSONObject(i).optString("category_id").takeIf { it.isNotBlank() }?.let {
+                out[it] = (out[it] ?: 0) + 1
+            }
+        }
+        return out
+    }
+
+    /** get_series JSON -> shows of one category. */
+    fun seriesOf(json: String, category: String): List<Series> {
+        val arr = org.json.JSONArray(json)
+        val out = ArrayList<Series>()
+        for (i in 0 until arr.length()) {
+            val o = arr.getJSONObject(i)
+            if (o.optString("category_id") != category) continue
+            out.add(Series(o.optString("series_id"), o.optString("name")))
+        }
+        return out
+    }
+
+    /**
+     * get_series_info JSON -> flat episode list ("S1 E3 · title"). Seasons are a JSON
+     * object keyed by season number; the episode array is under "episodes" per season.
+     */
+    fun episodes(json: String): List<Episode> {
+        val root = org.json.JSONObject(json)
+        val seasons = root.optJSONObject("episodes") ?: return emptyList()
+        val out = ArrayList<Episode>()
+        for (season in seasons.keys()) {
+            val arr = seasons.optJSONArray(season) ?: continue
+            for (i in 0 until arr.length()) {
+                val e = arr.getJSONObject(i)
+                val id = e.optString("id")
+                if (id.isBlank()) continue
+                val label = "S$season E${e.optString("episode_num")} · ${e.optString("title")}"
+                out.add(Episode(id, label, e.optString("container_extension")))
+            }
         }
         return out
     }
