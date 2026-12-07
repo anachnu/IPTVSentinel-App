@@ -3,8 +3,8 @@
     android:id="@+id/row"
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:background="#221C2E"
-    android:paddingHorizontal="16dp" android:paddingVertical="10dp"
-    android:layout_marginVertical="4dp"
+    android:paddingHorizontal="16dp" android:paddingVertical="6dp"
+    android:layout_marginVertical="2dp"
     android:orientation="vertical"
     android:focusable="true" android:focusableInTouchMode="true"
     android:clickable="true"
@@ -12,5 +12,6 @@
     <TextView
         android:id="@+id/txtTitle"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:textSize="15sp" android:textColor="#FFFFFF"/>
+        android:maxLines="1" android:ellipsize="end"
+        android:textSize="14sp" android:textColor="#FFFFFF"/>
 </LinearLayout>

@@ -128,11 +128,12 @@ class MainActivity : AppCompatActivity() {
             var firstRow: View? = null
             list.removeAllViews()
 
-            // three sections only: Live TV, Series, Movies
             val sections = listOf(
                 "📺 " + getString(R.string.live_tv) to LiveActivity::class.java,
                 "🎬 " + getString(R.string.series) to SeriesActivity::class.java,
-                "🎞 " + getString(R.string.movies) to MoviesActivity::class.java
+                "🎞 " + getString(R.string.movies) to MoviesActivity::class.java,
+                "🔍 " + getString(R.string.search) to SearchActivity::class.java,
+                "⚙ " + getString(R.string.settings) to SettingsActivity::class.java
             )
             for ((label, target) in sections) {
                 val v = layoutInflater.inflate(R.layout.item_channel, list, false)
@@ -141,6 +142,16 @@ class MainActivity : AppCompatActivity() {
                 list.addView(v)
                 if (firstRow == null) firstRow = v
             }
+
+            // Refresh: drop the cached catalogs, then re-fetch the menu
+            val refresh = layoutInflater.inflate(R.layout.item_channel, list, false)
+            refresh.findViewById<TextView>(R.id.txtTitle).text = "🔄 " + getString(R.string.refresh_lists)
+            refresh.setOnClickListener {
+                listOf("streams_json", "vod_json", "series_json").forEach { deleteFile(it) }
+                Toast.makeText(this@MainActivity, R.string.refreshing, Toast.LENGTH_SHORT).show()
+                loadMenu(p)
+            }
+            list.addView(refresh)
             // focus AFTER the rows are attached — the row must have focus before any dpad move
             list.post { (firstRow?.findViewById<View>(R.id.row) ?: firstRow)?.requestFocus() }
         }
