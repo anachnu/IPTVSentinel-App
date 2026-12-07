@@ -54,6 +54,12 @@ class BrowseActivity : AppCompatActivity() {
         findViewById<View>(R.id.navSearch).setOnClickListener {
             startActivity(Intent(this, SearchActivity::class.java))
         }
+        findViewById<View>(R.id.navFavorites).setOnClickListener {
+            startActivity(Intent(this, FavoritesActivity::class.java))
+        }
+        findViewById<View>(R.id.navDownloads).setOnClickListener {
+            startActivity(Intent(this, DownloadsActivity::class.java))
+        }
         findViewById<View>(R.id.navOptions).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
@@ -81,7 +87,10 @@ class BrowseActivity : AppCompatActivity() {
     private fun highlight(tab: Int) {
         for (id in listOf(R.id.navLive, R.id.navMovies, R.id.navSeries)) {
             val v = findViewById<View>(id) ?: continue
-            v.alpha = if (id == tab) 1f else 0.55f
+            v.alpha = if (id == tab) 1f else 0.6f
+        }
+        for (id in listOf(R.id.navSearch, R.id.navFavorites, R.id.navDownloads, R.id.navOptions)) {
+            findViewById<View>(id)?.alpha = 1f
         }
     }
 
@@ -189,6 +198,7 @@ class BrowseActivity : AppCompatActivity() {
                 // preview pane: art + title of whatever is focused / selected
                 v.setOnFocusChangeListener { _, hasFocus -> if (hasFocus) preview(item) }
                 v.setOnClickListener { preview(item); open(item) }
+                v.setOnLongClickListener { itemMenu(item); true }
                 list.addView(v)
                 if (first == null) first = v
             }
@@ -202,6 +212,59 @@ class BrowseActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.txtPreviewHint).text =
             if (item.isSeries) getString(R.string.preview_series) else getString(R.string.preview_play)
         Images.load(this, item.art, findViewById(R.id.imgPreview))
+    }
+
+    /** Hold OK on an item: favourite it, or download a movie to the device. */
+    private fun itemMenu(item: Item) {
+        val kind = when {
+            item.isSeries -> "series"
+            section == "movies" -> "movie"
+            else -> "live"
+        }
+        val actions = mutableListOf(getString(R.string.add_favorite))
+        if (kind == "movie") actions.add(getString(R.string.download))
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(item.title)
+            .setItems(actions.toTypedArray()) { _, which ->
+                if (which == 0) {
+                    val added = Favs.toggle(this, Fav(item.id, item.title, item.art, kind, item.ext))
+                    Toast.makeText(
+                        this,
+                        if (added) R.string.added_fav else R.string.removed_fav,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                } else {
+                    download(item)
+                }
+            }
+            .show()
+    }
+
+    private fun download(item: Item) {
+        val playlist = Playlist.load(this) ?: return
+        val url = playlist.vodUrl(item.id, item.ext)
+        Toast.makeText(this, R.string.downloading, Toast.LENGTH_SHORT).show()
+        Thread {
+            val ok = runCatching {
+                val dir = java.io.File(filesDir, "dl").apply { mkdirs() }
+                val name = item.title.replace(Regex("[^A-Za-z0-9._ -]"), "_") + "." + item.ext.ifBlank { "mp4" }
+                val tmp = java.io.File(dir, name + ".part")
+                val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+                c.connectTimeout = 15000
+                c.readTimeout = 30000
+                c.instanceFollowRedirects = true
+                c.setRequestProperty("User-Agent", "IPTVSentinel/1.0 (Linux;Android)")
+                c.inputStream.use { input -> tmp.outputStream().use { out -> input.copyTo(out) } }
+                tmp.renameTo(java.io.File(dir, name))
+            }.isSuccess
+            runOnUiThread {
+                Toast.makeText(
+                    this,
+                    if (ok) R.string.download_done else R.string.download_failed,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }.start()
     }
 
     private fun open(item: Item) {

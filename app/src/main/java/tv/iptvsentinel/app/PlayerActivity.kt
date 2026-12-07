@@ -35,6 +35,7 @@ class PlayerActivity : AppCompatActivity() {
         val dataSource: DefaultDataSource.Factory = DefaultDataSource.Factory(this, httpFactory)
 
         val rawUrl = when (intent.getStringExtra("kind")) {
+            "file" -> "file://" + (intent.getStringExtra("path") ?: "")
             "movie" -> playlist.vodUrl(id, intent.getStringExtra("ext") ?: "")
             "series" -> playlist.seriesUrl(id, intent.getStringExtra("ext") ?: "")
             else -> playlist.streamUrl(id)
