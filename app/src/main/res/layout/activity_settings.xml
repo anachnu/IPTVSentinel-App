@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:padding="24dp"
-    android:background="#16121F">
+    android:orientation="horizontal" android:background="#16121F">
+
+    <include layout="@layout/rail"/>
+
+    <LinearLayout
+        android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical" android:padding="24dp">
 
     <TextView android:id="@+id/txtPlaylist" android:layout_width="wrap_content"
         android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="18sp"
@@ -26,4 +32,5 @@
     <Button android:id="@+id/btnChange" android:text="@string/change_playlist"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:layout_marginTop="12dp" android:focusable="true"/>
+    </LinearLayout>
 </LinearLayout>

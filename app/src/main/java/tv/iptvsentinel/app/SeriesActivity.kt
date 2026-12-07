@@ -19,6 +19,7 @@ class SeriesActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_channels)
+        wireRail(R.id.railSeries)
         val playlist = Playlist.load(this) ?: return
         val cat = intent.getStringExtra("cat")
 

@@ -16,6 +16,7 @@ class SettingsActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
+        wireRail(R.id.railSettings)
         supportActionBar?.title = getString(R.string.settings)
         val p = Playlist.load(this)
 
