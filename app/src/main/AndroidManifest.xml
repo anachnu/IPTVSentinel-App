@@ -34,5 +34,9 @@
             android:name=".PlayerActivity"
             android:exported="false"
             android:screenOrientation="landscape"/>
+        <activity
+            android:name=".MoviesActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
     </application>
 </manifest>

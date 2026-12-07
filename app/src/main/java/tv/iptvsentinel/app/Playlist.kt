@@ -12,6 +12,10 @@ data class Playlist(val name: String, val url: String, val user: String, val pas
     /** Stream URL for a live stream id (XC panel scheme). */
     fun streamUrl(id: String): String = "$base/$user/$pass/$id"
 
+    /** VOD URL: the /movie/ path plus the item's container extension. */
+    fun vodUrl(id: String, ext: String): String =
+        "$base/movie/$user/$pass/$id.${ext.ifBlank { "mp4" }}"
+
     companion object {
         private const val PREFS = "playlist"
         fun save(c: Context, p: Playlist) {
@@ -32,6 +36,8 @@ data class Playlist(val name: String, val url: String, val user: String, val pas
 /** Menu entry: category id + name + live-channel count. */
 data class Category(val id: String, val name: String, val count: Int)
 data class Channel(val title: String, val id: String, val logo: String?)
+/** VOD entry: needs container_extension for the /movie/ URL shape. */
+data class Vod(val title: String, val id: String, val ext: String)
 
 object Xc {
     private const val CACHE = "streams_json"
@@ -128,4 +134,49 @@ object Xc {
 
     fun saveCache(context: Context, json: String) =
         context.openFileOutput(CACHE, Context.MODE_PRIVATE).use { it.write(json.toByteArray()) }
+
+    // ---- VOD (Movies) ----
+    private const val VOD_CACHE = "vod_json"
+
+    fun vodCache(context: Context): String? =
+        if (context.fileList().contains(VOD_CACHE)) context.openFileInput(VOD_CACHE).bufferedReader().readText() else null
+
+    fun saveVodCache(context: Context, json: String) =
+        context.openFileOutput(VOD_CACHE, Context.MODE_PRIVATE).use { it.write(json.toByteArray()) }
+
+    /** VOD streams JSON -> map category_id -> movie count. */
+    fun vodCounts(json: String): Map<String, Int> {
+        val arr = org.json.JSONArray(json)
+        val out = HashMap<String, Int>()
+        for (i in 0 until arr.length()) {
+            val ids = arr.getJSONObject(i).optJSONArray("category_ids")
+            if (ids != null) {
+                for (j in 0 until ids.length())
+                    out[ids.getString(j)] = (out[ids.getString(j)] ?: 0) + 1
+            } else arr.getJSONObject(i).optString("category_id").takeIf { it.isNotBlank() }?.let {
+                out[it] = (out[it] ?: 0) + 1
+            }
+        }
+        return out
+    }
+
+    /** VOD streams JSON -> movies of one category id. */
+    fun vodOf(json: String, category: String): List<Vod> {
+        val arr = org.json.JSONArray(json)
+        val out = ArrayList<Vod>()
+        for (i in 0 until arr.length()) {
+            val o = arr.getJSONObject(i)
+            val ids = o.optJSONArray("category_ids")
+            var match = ids?.let {
+                var ok = false
+                for (j in 0 until it.length()) if (it.getString(j) == category) { ok = true; break }
+                ok
+            } ?: false
+            if (!match) match = o.optString("category_id") == category
+            if (match) out.add(
+                Vod(o.optString("name"), o.optString("stream_id"), o.optString("container_extension"))
+            )
+        }
+        return out
+    }
 }

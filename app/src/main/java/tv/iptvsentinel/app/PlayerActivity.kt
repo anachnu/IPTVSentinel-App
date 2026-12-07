@@ -34,7 +34,9 @@ class PlayerActivity : AppCompatActivity() {
             .setUserAgent("IPTVSentinel/1.0 (Linux;Android)")
         val dataSource: DefaultDataSource.Factory = DefaultDataSource.Factory(this, httpFactory)
 
-        val rawUrl = playlist.streamUrl(id)
+        val rawUrl = if (intent.getStringExtra("kind") == "movie")
+            playlist.vodUrl(id, intent.getStringExtra("ext") ?: "")
+        else playlist.streamUrl(id)
         val item = MediaItem.fromUri(rawUrl)
         player = ExoPlayer.Builder(this)
             .setMediaSourceFactory(

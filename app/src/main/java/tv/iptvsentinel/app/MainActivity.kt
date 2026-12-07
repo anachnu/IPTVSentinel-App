@@ -114,6 +114,18 @@ class MainActivity : AppCompatActivity() {
             val list = findViewById<LinearLayout>(R.id.channelList)
             var firstRow: View? = null
             list.removeAllViews()
+
+            // Movies / VOD entry above the live categories
+            run {
+                val v = layoutInflater.inflate(R.layout.item_channel, list, false)
+                v.findViewById<TextView>(R.id.txtTitle).text = "🎬 " + getString(R.string.movies)
+                v.setOnClickListener {
+                    startActivity(Intent(this@MainActivity, MoviesActivity::class.java))
+                }
+                list.addView(v)
+                firstRow = v
+            }
+
             for (cat in menu) {
                 val v = layoutInflater.inflate(R.layout.item_channel, list, false)
                 v.findViewById<TextView>(R.id.txtTitle).text = "${cat.name}   (${cat.count})"
