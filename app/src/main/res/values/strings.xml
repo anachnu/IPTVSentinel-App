@@ -25,6 +25,13 @@
     <string name="change_playlist">Change playlist</string>
     <string name="refresh_lists">Refresh lists</string>
     <string name="back">Back</string>
+    <string name="icon_live">📺</string>
+    <string name="icon_movies">🎞</string>
+    <string name="icon_series">🎬</string>
+    <string name="icon_search">🔍</string>
+    <string name="icon_reload">🔄</string>
+    <string name="icon_options">⚙️</string>
+    <string name="icon_back">⬅️</string>
     <string name="rail_live">📺  Live TV</string>
     <string name="rail_series">🎬  Series</string>
     <string name="rail_movies">🎞  Movies</string>
@@ -38,6 +45,19 @@
     <string name="refreshing">Refreshing…</string>
     <string name="no_results">Nothing found</string>
     <string name="archive_empty">This panel advertises an archive but serves no recording for that slot (empty response).</string>
+    <style name="RailIcon">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">21sp</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:background">#221C2E</item>
+    </style>
+
     <style name="RailItem">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

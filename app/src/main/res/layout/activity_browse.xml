@@ -5,21 +5,26 @@
 
     <!-- LEFT: section buttons -->
     <LinearLayout
-        android:layout_width="150dp" android:layout_height="match_parent"
-        android:orientation="vertical" android:padding="8dp" android:background="#0B0910">
+        android:layout_width="104dp" android:layout_height="match_parent"
+        android:orientation="vertical" android:padding="7dp" android:background="#0B0910">
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/app_name" android:textColor="#CCFF4FD8"
-            android:textSize="12sp" android:textStyle="bold"
-            android:paddingHorizontal="8dp" android:paddingBottom="8dp"/>
+        <TextView android:id="@+id/navLive" style="@style/RailIcon"
+            android:text="@string/icon_live" android:contentDescription="@string/live_tv"/>
+        <TextView android:id="@+id/navMovies" style="@style/RailIcon"
+            android:text="@string/icon_movies" android:contentDescription="@string/movies"/>
+        <TextView android:id="@+id/navSeries" style="@style/RailIcon"
+            android:text="@string/icon_series" android:contentDescription="@string/series"/>
+        <TextView android:id="@+id/navSearch" style="@style/RailIcon"
+            android:text="@string/icon_search" android:contentDescription="@string/search"/>
 
-        <TextView android:id="@+id/navLive" style="@style/RailItem" android:text="@string/rail_live"/>
-        <TextView android:id="@+id/navMovies" style="@style/RailItem" android:text="@string/rail_movies"/>
-        <TextView android:id="@+id/navSeries" style="@style/RailItem" android:text="@string/rail_series"/>
         <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
-        <TextView android:id="@+id/navReload" style="@style/RailItem" android:text="@string/rail_reload"/>
-        <TextView android:id="@+id/navOptions" style="@style/RailItem" android:text="@string/rail_options"/>
-        <TextView android:id="@+id/navBack" style="@style/RailItem" android:text="@string/rail_back"/>
+
+        <TextView android:id="@+id/navReload" style="@style/RailIcon"
+            android:text="@string/icon_reload" android:contentDescription="@string/refresh_lists"/>
+        <TextView android:id="@+id/navOptions" style="@style/RailIcon"
+            android:text="@string/icon_options" android:contentDescription="@string/settings"/>
+        <TextView android:id="@+id/navBack" style="@style/RailIcon"
+            android:text="@string/icon_back" android:contentDescription="@string/back"/>
     </LinearLayout>
 
     <!-- MIDDLE: categories -->

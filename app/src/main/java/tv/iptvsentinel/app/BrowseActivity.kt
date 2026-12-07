@@ -51,6 +51,9 @@ class BrowseActivity : AppCompatActivity() {
         findViewById<View>(R.id.navLive).setOnClickListener { go("live", R.id.navLive) }
         findViewById<View>(R.id.navMovies).setOnClickListener { go("movies", R.id.navMovies) }
         findViewById<View>(R.id.navSeries).setOnClickListener { go("series", R.id.navSeries) }
+        findViewById<View>(R.id.navSearch).setOnClickListener {
+            startActivity(Intent(this, SearchActivity::class.java))
+        }
         findViewById<View>(R.id.navOptions).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
