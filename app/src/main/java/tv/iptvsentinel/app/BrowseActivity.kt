@@ -154,9 +154,11 @@ class BrowseActivity : AppCompatActivity() {
                 val v = layoutInflater.inflate(R.layout.item_channel, list, false)
                 v.findViewById<TextView>(R.id.txtTitle).text = "${cat.name}   (${cat.count})"
                 v.setOnClickListener { loadItems(cat.id, cat.name) }
-                leftIsBack(v) { finish() }
+                if (first == null) {
+                    v.nextFocusLeftId = R.id.navLive
+                    first = v
+                }
                 list.addView(v)
-                if (first == null) first = v
             }
             list.post { (first?.findViewById<View>(R.id.row) ?: first)?.requestFocus() }
         }
@@ -171,11 +173,11 @@ class BrowseActivity : AppCompatActivity() {
                 runCatching {
                     when (section) {
                         "movies" -> Xc.vodOf(json, category)
-                            .take(400).map { Item(it.id, it.title, it.logo, it.ext) }
+                            .take(150).map { Item(it.id, it.title, it.logo, it.ext) }
                         "series" -> Xc.seriesOf(json, category)
-                            .take(400).map { Item(it.id, it.name, it.cover, isSeries = true) }
+                            .take(150).map { Item(it.id, it.name, it.cover, isSeries = true) }
                         else -> Xc.channelsOf(json, category)
-                            .take(400).map { Item(it.id, it.title, it.logo) }
+                            .take(150).map { Item(it.id, it.title, it.logo) }
                     }
                 }.getOrDefault(emptyList())
             }
@@ -193,7 +195,6 @@ class BrowseActivity : AppCompatActivity() {
                 // preview pane: art + title of whatever is focused / selected
                 v.setOnFocusChangeListener { _, hasFocus -> if (hasFocus) preview(item) }
                 v.setOnClickListener { preview(item); open(item) }
-                leftIsBack(v) { finish() }
                 list.addView(v)
                 if (first == null) first = v
             }

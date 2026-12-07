@@ -8,22 +8,22 @@
         android:layout_width="104dp" android:layout_height="match_parent"
         android:orientation="vertical" android:padding="7dp" android:background="#0B0910">
 
-        <TextView android:id="@+id/navLive" style="@style/RailIcon"
+        <TextView android:id="@+id/navLive" style="@style/RailIcon" android:nextFocusDown="@+id/navMovies"
             android:text="@string/icon_live" android:contentDescription="@string/live_tv"/>
-        <TextView android:id="@+id/navMovies" style="@style/RailIcon"
+        <TextView android:id="@+id/navMovies" style="@style/RailIcon" android:nextFocusUp="@+id/navLive" android:nextFocusDown="@+id/navSeries"
             android:text="@string/icon_movies" android:contentDescription="@string/movies"/>
-        <TextView android:id="@+id/navSeries" style="@style/RailIcon"
+        <TextView android:id="@+id/navSeries" style="@style/RailIcon" android:nextFocusUp="@+id/navMovies" android:nextFocusDown="@+id/navSearch"
             android:text="@string/icon_series" android:contentDescription="@string/series"/>
-        <TextView android:id="@+id/navSearch" style="@style/RailIcon"
+        <TextView android:id="@+id/navSearch" style="@style/RailIcon" android:nextFocusUp="@+id/navSeries" android:nextFocusDown="@+id/navReload"
             android:text="@string/icon_search" android:contentDescription="@string/search"/>
 
         <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
 
-        <TextView android:id="@+id/navReload" style="@style/RailIcon"
+        <TextView android:id="@+id/navReload" style="@style/RailIcon" android:nextFocusUp="@+id/navSearch" android:nextFocusDown="@+id/navOptions"
             android:text="@string/icon_reload" android:contentDescription="@string/refresh_lists"/>
-        <TextView android:id="@+id/navOptions" style="@style/RailIcon"
+        <TextView android:id="@+id/navOptions" style="@style/RailIcon" android:nextFocusUp="@+id/navReload" android:nextFocusDown="@+id/navBack"
             android:text="@string/icon_options" android:contentDescription="@string/settings"/>
-        <TextView android:id="@+id/navBack" style="@style/RailIcon"
+        <TextView android:id="@+id/navBack" style="@style/RailIcon" android:nextFocusUp="@+id/navOptions"
             android:text="@string/icon_back" android:contentDescription="@string/back"/>
     </LinearLayout>
 
