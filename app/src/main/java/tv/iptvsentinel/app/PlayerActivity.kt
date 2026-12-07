@@ -24,6 +24,8 @@ class PlayerActivity : AppCompatActivity() {
         val id = intent.getStringExtra("id") ?: return
         val title = intent.getStringExtra("title")
         supportActionBar?.title = title
+        supportActionBar?.hide()
+        findViewById<android.widget.TextView>(R.id.title).text = title.orEmpty()
 
         val httpFactory = DefaultHttpDataSource.Factory()
             .setAllowCrossProtocolRedirects(true)
@@ -59,7 +61,13 @@ class PlayerActivity : AppCompatActivity() {
                     return
                 }
                 androidx.appcompat.app.AlertDialog.Builder(this@PlayerActivity)
-                    .setTitle(R.string.playing).setMessage(error.message).show()
+                    .setTitle(title ?: getString(R.string.playing))
+                    .setMessage(
+                        // 407 is this panel's "channel not in your subscription" code
+                        if (chain(error).any { it.message?.contains("407") == true })
+                            getString(R.string.channel_unavailable)
+                        else chain(error).mapNotNull { it.message }.lastOrNull() ?: error.message
+                    ).show()
             }
         })
 
@@ -82,4 +90,6 @@ class PlayerActivity : AppCompatActivity() {
         player?.release()
         player = null
     }
+
+    private fun chain(t: Throwable): Sequence<Throwable> = generateSequence(t) { it.cause }
 }

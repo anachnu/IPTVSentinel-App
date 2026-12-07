@@ -11,6 +11,7 @@
     <string name="xtream_api">Xtream Codes API</string>
     <string name="channels">Channels</string>
     <string name="playing">Playing</string>
+    <string name="channel_unavailable">This channel is not available on your subscription (panel code 407).</string>
     <style name="Theme.IPTVSentinel" parent="Theme.Material3.Dark">
         <item name="colorPrimary">#9C5CFF</item>
         <item name="colorPrimaryVariant">#6B34C4</item>
