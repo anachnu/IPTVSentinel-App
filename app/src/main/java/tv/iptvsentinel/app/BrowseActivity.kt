@@ -69,7 +69,6 @@ class BrowseActivity : AppCompatActivity() {
         findViewById<View>(R.id.navOptions).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
-        findViewById<View>(R.id.navBack).setOnClickListener { finish() }
         findViewById<View>(R.id.navReload).setOnClickListener {
             listOf("streams_json", "vod_json", "series_json").forEach { deleteFile(it) }
             Toast.makeText(this, R.string.refreshing, Toast.LENGTH_SHORT).show()
