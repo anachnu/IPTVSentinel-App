@@ -20,9 +20,6 @@ data class Playlist(val name: String, val url: String, val user: String, val pas
     fun seriesUrl(id: String, ext: String): String =
         "$base/series/$user/$pass/$id.${ext.ifBlank { "mp4" }}"
 
-    /** Catch-up (timeshift) URL: duration in minutes, start as yyyy-MM-dd:HH-mm. */
-    fun catchUpUrl(id: String, minutes: Int, start: String): String =
-        "$base/timeshift/$user/$pass/$minutes/$start/$id.ts"
 
     companion object {
         private const val PREFS = "playlist"
@@ -49,8 +46,6 @@ data class Vod(val title: String, val id: String, val ext: String)
 /** Series + episode entries. */
 data class Series(val id: String, val name: String)
 data class Episode(val id: String, val title: String, val ext: String)
-/** Live channel with archive, for the catch-up screen. */
-data class ArchiveChannel(val id: String, val name: String, val days: Int)
 
 object Xc {
     private const val CACHE = "streams_json"
@@ -216,20 +211,6 @@ object Xc {
                 out.add(Channel(name, o.optString("stream_id"), o.optString("stream_icon")))
                 if (out.size >= 300) break
             }
-        }
-        return out
-    }
-
-    /** Live catalog -> channels that carry a TV archive (catch-up). */
-    fun archiveChannels(json: String): List<ArchiveChannel> {
-        val arr = org.json.JSONArray(json)
-        val out = ArrayList<ArchiveChannel>()
-        for (i in 0 until arr.length()) {
-            val o = arr.getJSONObject(i)
-            if (o.optString("tv_archive") != "1") continue
-            val name = o.optString("name")
-            if (isSeparator(name)) continue
-            out.add(ArchiveChannel(o.optString("stream_id"), name, o.optInt("tv_archive_duration", 1)))
         }
         return out
     }

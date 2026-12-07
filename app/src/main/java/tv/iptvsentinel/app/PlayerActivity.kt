@@ -37,11 +37,6 @@ class PlayerActivity : AppCompatActivity() {
         val rawUrl = when (intent.getStringExtra("kind")) {
             "movie" -> playlist.vodUrl(id, intent.getStringExtra("ext") ?: "")
             "series" -> playlist.seriesUrl(id, intent.getStringExtra("ext") ?: "")
-            "catchup" -> playlist.catchUpUrl(
-                id,
-                intent.getIntExtra("minutes", 60),
-                intent.getStringExtra("start") ?: ""
-            )
             else -> playlist.streamUrl(id)
         }
         val item = MediaItem.fromUri(rawUrl)

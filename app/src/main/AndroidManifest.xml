@@ -47,10 +47,6 @@
             android:exported="false"
             android:screenOrientation="landscape"/>
         <activity
-            android:name=".CatchUpActivity"
-            android:exported="false"
-            android:screenOrientation="landscape"/>
-        <activity
             android:name=".SearchActivity"
             android:exported="false"
             android:screenOrientation="landscape"/>
