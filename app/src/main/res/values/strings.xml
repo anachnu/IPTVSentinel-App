@@ -24,6 +24,7 @@
     <string name="reload_menu">Reload menu</string>
     <string name="change_playlist">Change playlist</string>
     <string name="refresh_lists">Refresh lists</string>
+    <string name="back">Back</string>
     <string name="refreshing">Refreshing…</string>
     <string name="no_results">Nothing found</string>
     <string name="archive_empty">This panel advertises an archive but serves no recording for that slot (empty response).</string>

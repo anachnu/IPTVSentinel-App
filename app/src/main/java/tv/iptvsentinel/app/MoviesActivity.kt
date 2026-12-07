@@ -76,9 +76,11 @@ class MoviesActivity : BaseActivity() {
                             .putExtra("title", row.label))
                     }
                 }
+                leftIsBack(v) { finish() }
                 list.addView(v)
                 if (firstRow == null) firstRow = v
             }
+            addBackRow(list)
             list.post { (firstRow?.findViewById<View>(R.id.row) ?: firstRow)?.requestFocus() }
         }
     }

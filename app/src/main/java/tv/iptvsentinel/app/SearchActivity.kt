@@ -58,9 +58,11 @@ class SearchActivity : BaseActivity() {
                 startActivity(Intent(this, PlayerActivity::class.java)
                     .putExtra("id", ch.id).putExtra("title", ch.title))
             }
+            leftIsBack(v) { finish() }
             list.addView(v)
             if (firstRow == null) firstRow = v
         }
+        addBackRow(list)
         list.post { (firstRow?.findViewById<View>(R.id.row) ?: firstRow)?.requestFocus() }
     }
 }
