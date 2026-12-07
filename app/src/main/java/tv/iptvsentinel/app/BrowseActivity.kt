@@ -263,15 +263,27 @@ class BrowseActivity : AppCompatActivity() {
             if (token != previewToken) return@Thread
             runOnUiThread {
                 if (token != previewToken || isFinishing) return@runOnUiThread
-                val p = previewPlayer ?: androidx.media3.exoplayer.ExoPlayer.Builder(this).build().also {
-                    previewPlayer = it
-                    it.volume = 0f
-                    findViewById<androidx.media3.ui.PlayerView>(R.id.previewPlayer).player = it
+                val p = previewPlayer ?: run {
+                    val built = androidx.media3.exoplayer.ExoPlayer.Builder(this)
+                        .setAudioAttributes(
+                            androidx.media3.common.AudioAttributes.Builder()
+                                .setUsage(androidx.media3.common.C.USAGE_MEDIA)
+                                .setContentType(androidx.media3.common.C.AUDIO_CONTENT_TYPE_MOVIE)
+                                .build(),
+                            /* handleAudioFocus = */ false
+                        )
+                        .build()
+                    previewPlayer = built
+                    findViewById<androidx.media3.ui.PlayerView>(R.id.previewPlayer).player = built
+                    built
                 }
                 runCatching {
+                    // volume survives the media item swap only if set every time
+                    p.volume = 0f
                     p.setMediaItem(androidx.media3.common.MediaItem.fromUri(resolved))
                     p.prepare()
                     p.playWhenReady = true
+                    p.volume = 0f
                 }
             }
         }.start()
