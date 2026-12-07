@@ -3,44 +3,62 @@
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="horizontal" android:background="#120F19">
 
-    <!-- LEFT: section buttons -->
+    <!-- LEFT: section buttons in two columns (TV screens are only ~540dp tall) -->
     <LinearLayout
-        android:layout_width="118dp" android:layout_height="match_parent"
-        android:orientation="vertical" android:padding="6dp" android:background="#0B0910">
-
-        <ImageView android:id="@+id/navLive" style="@style/RailButton"
-            android:nextFocusDown="@+id/navMovies"
-            android:src="@drawable/btn_live" android:contentDescription="@string/live_tv"/>
-        <ImageView android:id="@+id/navMovies" style="@style/RailButton"
-            android:nextFocusUp="@+id/navLive" android:nextFocusDown="@+id/navSeries"
-            android:src="@drawable/btn_movies" android:contentDescription="@string/movies"/>
-        <ImageView android:id="@+id/navSeries" style="@style/RailButton"
-            android:nextFocusUp="@+id/navMovies" android:nextFocusDown="@+id/navSearch"
-            android:src="@drawable/btn_series" android:contentDescription="@string/series"/>
-        <ImageView android:id="@+id/navSearch" style="@style/RailButton"
-            android:nextFocusUp="@+id/navSeries" android:nextFocusDown="@+id/navFavorites"
-            android:src="@drawable/btn_search" android:contentDescription="@string/search"/>
-        <ImageView android:id="@+id/navFavorites" style="@style/RailButton"
-            android:nextFocusUp="@+id/navSearch" android:nextFocusDown="@+id/navDownloads"
-            android:src="@drawable/btn_favorites" android:contentDescription="@string/favorites"/>
-        <ImageView android:id="@+id/navDownloads" style="@style/RailButton"
-            android:nextFocusUp="@+id/navFavorites" android:nextFocusDown="@+id/navOptions"
-            android:src="@drawable/btn_downloads" android:contentDescription="@string/downloads"/>
-        <ImageView android:id="@+id/navOptions" style="@style/RailButton"
-            android:nextFocusUp="@+id/navDownloads" android:nextFocusDown="@+id/navReload"
-            android:src="@drawable/btn_settings" android:contentDescription="@string/settings"/>
-
-        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        android:layout_width="252dp" android:layout_height="match_parent"
+        android:orientation="vertical" android:padding="8dp" android:background="#0B0910">
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:gravity="center">
+            android:orientation="horizontal">
+            <ImageView android:id="@+id/navLive" style="@style/RailButton"
+                android:nextFocusDown="@+id/navSeries" android:nextFocusRight="@+id/navMovies"
+                android:src="@drawable/btn_live" android:contentDescription="@string/live_tv"/>
+            <ImageView android:id="@+id/navMovies" style="@style/RailButton"
+                android:nextFocusDown="@+id/navSearch" android:nextFocusLeft="@+id/navLive"
+                android:src="@drawable/btn_movies" android:contentDescription="@string/movies"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <ImageView android:id="@+id/navSeries" style="@style/RailButton"
+                android:nextFocusUp="@+id/navLive" android:nextFocusDown="@+id/navFavorites"
+                android:nextFocusRight="@+id/navSearch"
+                android:src="@drawable/btn_series" android:contentDescription="@string/series"/>
+            <ImageView android:id="@+id/navSearch" style="@style/RailButton"
+                android:nextFocusUp="@+id/navMovies" android:nextFocusDown="@+id/navDownloads"
+                android:nextFocusLeft="@+id/navSeries"
+                android:src="@drawable/btn_search" android:contentDescription="@string/search"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <ImageView android:id="@+id/navFavorites" style="@style/RailButton"
+                android:nextFocusUp="@+id/navSeries" android:nextFocusDown="@+id/navOptions"
+                android:nextFocusRight="@+id/navDownloads"
+                android:src="@drawable/btn_favorites" android:contentDescription="@string/favorites"/>
+            <ImageView android:id="@+id/navDownloads" style="@style/RailButton"
+                android:nextFocusUp="@+id/navSearch" android:nextFocusDown="@+id/navReload"
+                android:nextFocusLeft="@+id/navFavorites"
+                android:src="@drawable/btn_downloads" android:contentDescription="@string/downloads"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <ImageView android:id="@+id/navOptions" style="@style/RailButton"
+                android:nextFocusUp="@+id/navFavorites" android:nextFocusDown="@+id/navReload"
+                android:src="@drawable/btn_settings" android:contentDescription="@string/settings"/>
+            <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingTop="4dp">
 
             <ImageView android:id="@+id/navReload" style="@style/RailButtonSmall"
-                android:nextFocusUp="@+id/navOptions" android:nextFocusDown="@+id/navBack"
+                android:nextFocusUp="@+id/navOptions" android:nextFocusRight="@+id/navBack"
                 android:src="@drawable/btn_reload" android:contentDescription="@string/refresh_lists"/>
 
             <ImageView android:id="@+id/navBack" style="@style/RailButtonSmall"
-                android:nextFocusUp="@+id/navReload"
+                android:nextFocusUp="@+id/navDownloads" android:nextFocusLeft="@+id/navReload"
                 android:src="@drawable/btn_back" android:contentDescription="@string/back"/>
         </LinearLayout>
     </LinearLayout>
@@ -57,7 +75,9 @@
         <ProgressBar android:id="@+id/progressCats" android:layout_width="wrap_content"
             android:layout_height="wrap_content" android:layout_gravity="center"/>
 
-        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+            android:focusable="false" android:focusableInTouchMode="false"
+            android:descendantFocusability="afterDescendants">
             <LinearLayout android:id="@+id/listCats" android:orientation="vertical"
                 android:layout_width="match_parent" android:layout_height="wrap_content"/>
         </ScrollView>
@@ -89,7 +109,9 @@
             </LinearLayout>
         </LinearLayout>
 
-        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+            android:focusable="false" android:focusableInTouchMode="false"
+            android:descendantFocusability="afterDescendants">
             <LinearLayout android:id="@+id/listItems" android:orientation="vertical"
                 android:layout_width="match_parent" android:layout_height="wrap_content"/>
         </ScrollView>

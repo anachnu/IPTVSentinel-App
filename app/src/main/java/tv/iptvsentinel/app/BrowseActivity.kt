@@ -29,6 +29,8 @@ class BrowseActivity : AppCompatActivity() {
 
     private var section = "live"
     private var catalog: String? = null
+    private var firstCategoryRow: View? = null
+    private var firstItemRow: View? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -157,13 +159,34 @@ class BrowseActivity : AppCompatActivity() {
                 val v = layoutInflater.inflate(R.layout.item_channel, list, false)
                 v.findViewById<TextView>(R.id.txtTitle).text = "${cat.name}   (${cat.count})"
                 v.setOnClickListener { loadItems(cat.id, cat.name) }
+                v.setOnKeyListener { _, keyCode, event ->
+                    if (event.action == android.view.KeyEvent.ACTION_DOWN &&
+                        keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT && firstItemRow != null
+                    ) {
+                        firstItemRow?.requestFocus(); true
+                    } else false
+                }
                 if (first == null) {
                     v.nextFocusLeftId = R.id.navLive
                     first = v
                 }
                 list.addView(v)
             }
-            list.post { (first?.findViewById<View>(R.id.row) ?: first)?.requestFocus() }
+            // RIGHT from the rail lands on the first category (focus search picks empty panes otherwise)
+            firstCategoryRow = first
+            for (id in listOf(
+                R.id.navLive, R.id.navMovies, R.id.navSeries, R.id.navSearch,
+                R.id.navFavorites, R.id.navDownloads, R.id.navOptions
+            )) findViewById<View>(id)?.setOnKeyListener { _, keyCode, event ->
+                if (event.action == android.view.KeyEvent.ACTION_DOWN &&
+                    keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT
+                ) {
+                    firstCategoryRow?.requestFocus()
+                    true
+                } else false
+            }
+            // open with focus on the rail; RIGHT walks rail -> categories -> items deterministically
+            list.post { findViewById<View>(R.id.navLive)?.requestFocus() }
         }
     }
 
@@ -203,6 +226,7 @@ class BrowseActivity : AppCompatActivity() {
                 if (first == null) first = v
             }
             if (items.isNotEmpty()) preview(items.first())
+            firstItemRow = first
             list.post { (first?.findViewById<View>(R.id.row) ?: first)?.requestFocus() }
         }
     }
