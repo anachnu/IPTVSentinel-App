@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Free-text search over the cached live catalog. */
-class SearchActivity : AppCompatActivity() {
+class SearchActivity : BaseActivity() {
     private var catalog: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {

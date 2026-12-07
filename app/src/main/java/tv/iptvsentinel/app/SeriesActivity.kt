@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Series: no "cat" -> categories, with "cat" -> shows of that category. */
-class SeriesActivity : AppCompatActivity() {
+class SeriesActivity : BaseActivity() {
     private data class Row(val id: String, val label: String, val cover: String? = null)
 
     override fun onCreate(savedInstanceState: Bundle?) {

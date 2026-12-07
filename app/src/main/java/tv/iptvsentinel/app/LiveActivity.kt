@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Live TV: no "cat" -> categories with counts, with "cat" -> that category's channels. */
-class LiveActivity : AppCompatActivity() {
+class LiveActivity : BaseActivity() {
     private data class Row(val id: String, val label: String, val logo: String? = null)
 
     override fun onCreate(savedInstanceState: Bundle?) {

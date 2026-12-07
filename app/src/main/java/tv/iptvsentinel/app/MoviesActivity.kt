@@ -16,7 +16,7 @@ import kotlinx.coroutines.withContext
  * Movies (VOD). No "cat" extra -> VOD categories; with "cat" -> that category's movies.
  * Same activity used twice, so BACK walks movies -> categories -> menu.
  */
-class MoviesActivity : AppCompatActivity() {
+class MoviesActivity : BaseActivity() {
     private data class Row(val id: String, val label: String, val ext: String = "", val logo: String? = null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
