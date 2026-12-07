@@ -45,12 +45,24 @@
     <string name="refreshing">Refreshing…</string>
     <string name="no_results">Nothing found</string>
     <string name="archive_empty">This panel advertises an archive but serves no recording for that slot (empty response).</string>
+    <style name="RailButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">72dp</item>
+        <item name="android:layout_marginBottom">3dp</item>
+        <item name="android:padding">3dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:background">@drawable/rail_focus</item>
+    </style>
+
     <style name="RailIcon">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">44dp</item>
-        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginBottom">3dp</item>
         <item name="android:gravity">center</item>
-        <item name="android:textSize">21sp</item>
+        <item name="android:textSize">19sp</item>
         <item name="android:textColor">#FFFFFF</item>
         <item name="android:focusable">true</item>
         <item name="android:focusableInTouchMode">true</item>

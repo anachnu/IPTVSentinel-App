@@ -5,15 +5,18 @@
 
     <!-- LEFT: section buttons -->
     <LinearLayout
-        android:layout_width="104dp" android:layout_height="match_parent"
-        android:orientation="vertical" android:padding="7dp" android:background="#0B0910">
+        android:layout_width="118dp" android:layout_height="match_parent"
+        android:orientation="vertical" android:padding="6dp" android:background="#0B0910">
 
-        <TextView android:id="@+id/navLive" style="@style/RailIcon" android:nextFocusDown="@+id/navMovies"
-            android:text="@string/icon_live" android:contentDescription="@string/live_tv"/>
-        <TextView android:id="@+id/navMovies" style="@style/RailIcon" android:nextFocusUp="@+id/navLive" android:nextFocusDown="@+id/navSeries"
-            android:text="@string/icon_movies" android:contentDescription="@string/movies"/>
-        <TextView android:id="@+id/navSeries" style="@style/RailIcon" android:nextFocusUp="@+id/navMovies" android:nextFocusDown="@+id/navSearch"
-            android:text="@string/icon_series" android:contentDescription="@string/series"/>
+        <ImageView android:id="@+id/navLive" style="@style/RailButton"
+            android:nextFocusDown="@+id/navMovies"
+            android:src="@drawable/btn_live" android:contentDescription="@string/live_tv"/>
+        <ImageView android:id="@+id/navMovies" style="@style/RailButton"
+            android:nextFocusUp="@+id/navLive" android:nextFocusDown="@+id/navSeries"
+            android:src="@drawable/btn_movies" android:contentDescription="@string/movies"/>
+        <ImageView android:id="@+id/navSeries" style="@style/RailButton"
+            android:nextFocusUp="@+id/navMovies" android:nextFocusDown="@+id/navSearch"
+            android:src="@drawable/btn_series" android:contentDescription="@string/series"/>
         <TextView android:id="@+id/navSearch" style="@style/RailIcon" android:nextFocusUp="@+id/navSeries" android:nextFocusDown="@+id/navReload"
             android:text="@string/icon_search" android:contentDescription="@string/search"/>
 

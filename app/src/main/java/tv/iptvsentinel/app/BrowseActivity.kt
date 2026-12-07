@@ -81,13 +81,7 @@ class BrowseActivity : AppCompatActivity() {
     private fun highlight(tab: Int) {
         for (id in listOf(R.id.navLive, R.id.navMovies, R.id.navSeries)) {
             val v = findViewById<View>(id) ?: continue
-            if (id == tab) {
-                v.alpha = 1f
-                v.setBackgroundColor(0xFF3A2B52.toInt())
-            } else {
-                v.alpha = 0.6f
-                v.setBackgroundColor(0xFF221C2E.toInt())
-            }
+            v.alpha = if (id == tab) 1f else 0.55f
         }
     }
 
