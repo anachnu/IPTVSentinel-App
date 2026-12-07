@@ -38,6 +38,7 @@
     <string name="rail_search">🔍  Search</string>
     <string name="rail_settings">⚙  Settings</string>
     <string name="rail_reload">🔄  Reload</string>
+    <string name="reload_short">Reload</string>
     <string name="rail_options">⚙  Options</string>
     <string name="rail_back">←  Back</string>
     <string name="preview_play">Press OK to play</string>
@@ -70,6 +71,37 @@
         <item name="android:focusableInTouchMode">true</item>
         <item name="android:clickable">true</item>
         <item name="android:background">@drawable/rail_focus</item>
+    </style>
+
+    <style name="RailRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">3dp</item>
+        <item name="android:padding">4dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:background">@drawable/rail_focus</item>
+    </style>
+
+    <style name="RailThumb">
+        <item name="android:layout_width">46dp</item>
+        <item name="android:layout_height">46dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:focusable">false</item>
+        <item name="android:contentDescription">@string/app_name</item>
+    </style>
+
+    <style name="RailLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:maxLines">1</item>
     </style>
 
     <style name="RailButtonSmall">
