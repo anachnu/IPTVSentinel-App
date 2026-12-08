@@ -21,11 +21,15 @@ class PlayerActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_player)
         val playlist = Playlist.load(this) ?: return
-        val id = intent.getStringExtra("id") ?: return
+        val kind = intent.getStringExtra("kind")
+        // local downloads have no stream id — only panel streams do
+        val id = intent.getStringExtra("id") ?: if (kind == "file") "" else return
         val title = intent.getStringExtra("title")
         supportActionBar?.title = title
         supportActionBar?.hide()
         findViewById<android.widget.TextView>(R.id.title).text = title.orEmpty()
+        findViewById<android.view.View>(R.id.btnBack).setOnClickListener { finish() }
+        leftIsBack(findViewById(R.id.btnBack)) { finish() }
 
         val httpFactory = DefaultHttpDataSource.Factory()
             .setAllowCrossProtocolRedirects(true)
@@ -34,7 +38,7 @@ class PlayerActivity : AppCompatActivity() {
             .setUserAgent("IPTVSentinel/1.0 (Linux;Android)")
         val dataSource: DefaultDataSource.Factory = DefaultDataSource.Factory(this, httpFactory)
 
-        val rawUrl = when (intent.getStringExtra("kind")) {
+        val rawUrl = when (kind) {
             "file" -> "file://" + (intent.getStringExtra("path") ?: "")
             "movie" -> playlist.vodUrl(id, intent.getStringExtra("ext") ?: "")
             "series" -> playlist.seriesUrl(id, intent.getStringExtra("ext") ?: "")

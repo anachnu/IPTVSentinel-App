@@ -11,6 +11,7 @@
     <string name="xtream_api">Xtream Codes API</string>
     <string name="channels">Channels</string>
     <string name="playing">Playing</string>
+    <string name="player_back_hint">OK: controls · BACK/←: channel list</string>
     <string name="channel_unavailable">This channel is not available on your subscription (panel code 407).</string>
     <string name="movies">Movies</string>
     <string name="movies_failed">Movies fetch failed: %1$s</string>

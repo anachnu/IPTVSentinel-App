@@ -10,15 +10,41 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:resize_mode="fit"
-        app:use_controller="false"/>
+        app:use_controller="true"
+        app:show_timeout="5000"/>
 
-    <TextView
-        android:id="@+id/title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+    <!-- always-on top bar: on-screen Back (remote AND mouse) + channel name -->
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_gravity="top|start"
-        android:background="#99000000"
-        android:padding="12dp"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp"/>
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="#99000000" android:padding="8dp">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="52dp" android:layout_height="52dp"
+            android:padding="4dp"
+            android:src="@drawable/btn_back"
+            android:scaleType="fitCenter"
+            android:background="@drawable/rail_focus"
+            android:focusable="true" android:focusableInTouchMode="true"
+            android:clickable="true"
+            android:contentDescription="@string/back"/>
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:maxLines="2" android:ellipsize="end"/>
+
+        <TextView
+            android:id="@+id/hintBack"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingEnd="8dp"
+            android:text="@string/player_back_hint"
+            android:textColor="#AAFFFFFF" android:textSize="12sp"/>
+    </LinearLayout>
 </FrameLayout>
