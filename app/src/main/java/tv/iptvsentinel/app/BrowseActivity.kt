@@ -35,6 +35,8 @@ class BrowseActivity : AppCompatActivity() {
     private var previewToken = 0
     private val previewDelay = android.os.Handler(android.os.Looper.getMainLooper())
     private var pendingPreview: Runnable? = null
+    private var previewRetried = false
+    private var previewItem: Item? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -253,6 +255,8 @@ class BrowseActivity : AppCompatActivity() {
     private fun scheduleLivePreview(item: Item) {
         pendingPreview?.let { previewDelay.removeCallbacks(it) }
         if (item.isSeries) { stopPreview(); return }
+        if (previewItem?.id != item.id) previewRetried = false
+        previewItem = item
         val r = Runnable { startLivePreview(item) }
         pendingPreview = r
         previewDelay.postDelayed(r, 600)
@@ -280,6 +284,17 @@ class BrowseActivity : AppCompatActivity() {
                         .build()
                     previewPlayer = built
                     findViewById<androidx.media3.ui.PlayerView>(R.id.previewPlayer).player = built
+                    built.addListener(object : androidx.media3.common.Player.Listener {
+                        override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
+                            // panel allows one connection: the resolve probe can leave the
+                            // slot busy for a moment -> retry once with a fresh token
+                            if (!previewRetried) {
+                                previewRetried = true
+                                val again = previewItem ?: return
+                                previewDelay.postDelayed({ startLivePreview(again) }, 1500)
+                            }
+                        }
+                    })
                     built
                 }
                 runCatching {
