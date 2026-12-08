@@ -249,7 +249,7 @@ class BrowseActivity : AppCompatActivity() {
         scheduleLivePreview(item)
     }
 
-    /** Start a muted live preview ~0.6 s after the focus settles (avoids churn while scrolling). */
+    /** Start an audible live preview ~0.6 s after the focus settles (avoids churn while scrolling). */
     private fun scheduleLivePreview(item: Item) {
         pendingPreview?.let { previewDelay.removeCallbacks(it) }
         if (item.isSeries) { stopPreview(); return }
@@ -275,7 +275,7 @@ class BrowseActivity : AppCompatActivity() {
                                 .setUsage(androidx.media3.common.C.USAGE_MEDIA)
                                 .setContentType(androidx.media3.common.C.AUDIO_CONTENT_TYPE_MOVIE)
                                 .build(),
-                            /* handleAudioFocus = */ false
+                            /* handleAudioFocus = */ true
                         )
                         .build()
                     previewPlayer = built
@@ -283,12 +283,11 @@ class BrowseActivity : AppCompatActivity() {
                     built
                 }
                 runCatching {
-                    // volume survives the media item swap only if set every time
-                    p.volume = 0f
+                    // audible preview
+                    p.volume = 1f
                     p.setMediaItem(androidx.media3.common.MediaItem.fromUri(resolved))
                     p.prepare()
                     p.playWhenReady = true
-                    p.volume = 0f
                 }
             }
         }.start()
