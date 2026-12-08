@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- focused wins -->
     <item android:state_focused="true">
         <shape android:shape="rectangle">
             <gradient android:startColor="#F26B1FD8" android:endColor="#F29B32F0" android:angle="0"/>
             <corners android:radius="30dp"/>
             <stroke android:width="3dp" android:color="#FFFF8CF0"/>
+        </shape>
+    </item>
+    <!-- active section keeps a lit pill even when focus is elsewhere -->
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <gradient android:startColor="#C96B1FD8" android:endColor="#C99B32F0" android:angle="0"/>
+            <corners android:radius="30dp"/>
+            <stroke android:width="2dp" android:color="#B3FF6BEF"/>
         </shape>
     </item>
     <item android:state_pressed="true">

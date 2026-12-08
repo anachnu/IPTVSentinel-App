@@ -99,9 +99,11 @@ class BrowseActivity : AppCompatActivity() {
     }
 
     private fun highlight(tab: Int) {
+        // the active section keeps a lit pill; the rest stay plain, focus adds the bright ring
         for (id in listOf(R.id.navLive, R.id.navMovies, R.id.navSeries)) {
             val v = findViewById<View>(id) ?: continue
-            v.alpha = if (id == tab) 1f else 0.6f
+            v.isSelected = id == tab
+            v.alpha = if (id == tab) 1f else 0.85f
         }
         for (id in listOf(R.id.navSearch, R.id.navFavorites, R.id.navDownloads, R.id.navOptions)) {
             findViewById<View>(id)?.alpha = 1f
