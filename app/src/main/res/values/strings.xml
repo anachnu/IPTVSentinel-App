@@ -76,7 +76,7 @@
 
     <style name="RailRow">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">58dp</item>
+        <item name="android:layout_height">50dp</item>
         <item name="android:layout_marginBottom">5dp</item>
         <item name="android:paddingStart">6dp</item>
         <item name="android:paddingEnd">8dp</item>
@@ -89,8 +89,8 @@
     </style>
 
     <style name="RailThumb">
-        <item name="android:layout_width">46dp</item>
-        <item name="android:layout_height">46dp</item>
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
         <item name="android:scaleType">fitCenter</item>
         <item name="android:focusable">false</item>
         <item name="android:contentDescription">@string/app_name</item>
@@ -101,7 +101,7 @@
         <item name="android:layout_weight">1</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:paddingStart">10dp</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:textColor">#FFFFFF</item>
         <item name="android:maxLines">1</item>
     </style>
