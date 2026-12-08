@@ -23,10 +23,6 @@
 IPTVSentinel talks to an **Xtream Codes** panel (`player_api.php`) and plays live channels, movies
 and series. Built for a TV remote: every screen is a d-pad focus chain, no touch required.
 
-<p align="center">
-  <img src="docs/screenshot-browse.png" alt="Browse screen" width="640">
-</p>
-
 ## Features
 
 | | |
@@ -106,9 +102,6 @@ Images.kt         46dp thumbnails: memory LRU + disk cache, four workers
 
 The playlist (host, username, password) is stored only on the device, in the app's private
 preferences. Nothing is sent anywhere but your own panel, and no credentials exist in this repo.
-
-The screenshots in this README were taken against a **test panel** that is no longer reachable;
-channel and category names are whatever that panel returned.
 
 ## License
 
