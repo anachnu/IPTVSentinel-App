@@ -42,6 +42,12 @@ class BrowseActivity : AppCompatActivity() {
         section = intent.getStringExtra("section") ?: "live"
         wireNav()
         supportActionBar?.hide()
+        // front page info: version + active playlist
+        val pl = Playlist.load(this)
+        findViewById<TextView>(R.id.txtAppInfo).text = buildString {
+            append("v").append(BuildConfig.VERSION_NAME)
+            pl?.let { append("  ·  ").append(it.name.ifBlank { "playlist" }) }
+        }
         loadCategories()
     }
 

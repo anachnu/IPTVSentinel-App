@@ -66,9 +66,36 @@
         android:layout_width="330dp" android:layout_height="match_parent"
         android:orientation="vertical" android:background="#1A1524" android:padding="6dp">
 
+        <!-- front page: logo + info -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:padding="6dp">
+
+            <ImageView android:id="@+id/imgLogo"
+                android:layout_width="46dp" android:layout_height="46dp"
+                android:src="@mipmap/ic_launcher"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/app_name"/>
+
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:orientation="vertical"
+                android:paddingStart="9dp">
+
+                <TextView android:id="@+id/txtAppName"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/app_name" android:textColor="#FFFFFF"
+                    android:textSize="14sp" android:textStyle="bold"/>
+
+                <TextView android:id="@+id/txtAppInfo"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="#99FFFFFF" android:textSize="10sp"
+                    android:maxLines="2" android:ellipsize="end"/>
+            </LinearLayout>
+        </LinearLayout>
+
         <TextView android:id="@+id/txtCats" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:textColor="#AAFFFFFF"
-            android:textSize="12sp" android:padding="6dp"/>
+            android:layout_height="wrap_content" android:textColor="#CCFF4FD8"
+            android:textSize="12sp" android:textStyle="bold" android:padding="6dp"/>
 
         <ProgressBar android:id="@+id/progressCats" android:layout_width="wrap_content"
             android:layout_height="wrap_content" android:layout_gravity="center"/>
